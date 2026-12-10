@@ -8,9 +8,9 @@
 
 ## What is Run Code?
 
-Run Code is a **frontend workflow step** that runs an async JavaScript function in a sandboxed environment. Whatever the function returns becomes the step's output, accessible to subsequent steps as `steps.stepId.output.value`.
+Run Code is a **frontend workflow step** that runs an async JavaScript function in your app's browser window. Whatever the function returns becomes the step's output, accessible to subsequent steps as `steps.stepId.output.value`.
 
-It is intentionally limited in scope. Run Code is not a general-purpose scripting environment — it cannot interact with the browser, make network requests, or produce side effects. Its job is to **transform data and return a result**.
+It is intended for **transforming data and returning a result**. Where a built-in action or component can do the job, use that instead.
 
 ---
 
@@ -47,25 +47,23 @@ The following context objects are accessible within the function body:
 
 ---
 
-## What is NOT Available
+## Browser Access and Limits
 
-Run Code runs in a **sandboxed environment** with no access to browser APIs:
+Run Code runs in your app's own browser window, not a sandbox, so standard browser APIs are available: `window`, `document`, `navigator` (for example `navigator.geolocation`), `fetch`, timers and `localStorage`. The browser's normal cross-origin and permission rules apply.
 
-- ❌ `document` — no DOM access
-- ❌ `window` — no browser globals
-- ❌ `querySelector` and all DOM methods
-- ❌ `fetch`, `XMLHttpRequest` — no network calls
-- ❌ `setTimeout`, `setInterval` — no timers
-- ❌ `localStorage`, `sessionStorage` — no browser storage
-- ❌ External libraries — no imports
+Use them sparingly. For API calls, prefer a data source action, which handles authentication and secrets. Let components handle rendering rather than changing the DOM.
 
-If you need to make an API call, use a data source action. If you need to interact with the DOM, reconsider — Scram components handle rendering and you should not need to touch the DOM directly.
+Not available: `import` and `globalThis`, which the type checker rejects.
+
+APIs that need a permission, such as geolocation, are blocked in the editor's Run view. Test them on your app's dev URL in a normal browser tab.
 
 ---
 
 ## Timeout
 
-Run Code has a **5-second execution limit**. If the function has not returned within 5 seconds, it is terminated and the step returns an error. Functions that take longer than this indicate either an infinite loop or logic that belongs in a backend action rather than a frontend code step.
+Run Code has a **5-second execution limit**. If an async function hasn't returned within 5 seconds, the step ends with `output.success` set to `false` and `output.value` set to `undefined`, and the workflow carries on. The code isn't stopped: timers and callbacks it started still run.
+
+The limit can't interrupt synchronous code. A long or infinite loop blocks the whole page until it finishes, so never write unbounded loops. Work that needs more than a few seconds belongs in a backend action.
 
 ---
 
@@ -76,7 +74,9 @@ Whatever the function returns becomes `steps.stepId.output.value` for subseque
 - A primitive — a string, number, or boolean
 - An array — a transformed or filtered list
 - An object — a restructured or merged data shape
-- `undefined` — if the function doesn't explicitly return, the output value will be undefined
+- `undefined` — if the function doesn't explicitly return, the output value will be undefined
+
+If the function returns a Promise, the step waits for it to resolve, up to the 5-second limit.
 
 If the function throws an error, `steps.stepId.output.success` will be `false`. Always check this with an If/Else if the subsequent logic depends on the result.
 

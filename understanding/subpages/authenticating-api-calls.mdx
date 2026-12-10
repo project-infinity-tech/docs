@@ -17,7 +17,7 @@ Scram supports the following authentication methods on outgoing APIs:
 | Basic | Username and password. The password is stored as a secret. |
 | HTTP Token | Token-based auth. Scram assumes Bearer and sends the token as an `Authorization: Bearer <token>` header. The token is stored as a secret. |
 | API Key | A named key. You choose where it is sent and specify its name. The key value is stored as a secret. |
-| OAuth2 | Supported (authorization code flow). Each app user connects their own account, and Scram stores and refreshes their access token, so calls are made on that user's behalf. Use this for per-user APIs such as Google Drive, Gmail and Calendar. |
+| OAuth2 | Supported by reusing a login token. Scram sends the access token from one of your app's login providers (e.g. Google), so calls are made on behalf of the signed-in user. See OAuth 2 below. |
 | OpenID Connect | Not yet implemented. |
 
 ---
@@ -61,6 +61,12 @@ In the API's Configuration > Environments section, add the key value as a secret
 ## Basic Auth
 
 Select **Basic** as the auth method. Enter your username directly in the configuration. Your password is stored as a secret in the Environments section.
+
+## OAuth 2 (reusing a login token)
+
+Select OAuth 2 (reuse login token ONLY) as the authentication style, then choose a provider under Reuse login token from provider, for example Google. Scram sends the access token from that login provider with each request, so your app can call that provider's APIs (such as Google Drive, Gmail or Calendar) as the signed-in user.
+
+The provider must already be set up as a login method for your app. Use Configure providers in the same dropdown to add or edit providers. OAuth 2 works only by reusing a login token: you can't run a separate OAuth flow to connect an account that isn't one of your app's login providers.
 
 ---
 
