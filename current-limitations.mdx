@@ -3,9 +3,38 @@ title: "Current limitations"
 description: "Things Scram doesn't currently support. If any of these are blockers, get in touch."
 ---
 
-This page lists what Scram doesn't currently support. If you're using Scram's AI and hit one of these limitations, the AI will surface the relevant entry rather than improvising a workaround. If any of these are blockers for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do — we'll also invite you to the Builders group on Slack
+This page lists what Scram doesn't currently support. If you're using Scram's AI and hit one of these limitations, the AI will surface the relevant entry rather than improvising a workaround. If any of these are blockers for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 Entries will roll off this page as gaps close, so check back if anything here is critical to your plans.
+
+## Native mobile apps and app stores
+
+Scram makes web apps. Your app runs in a web browser on desktops, tablets and phones, and people open it with a link. Scram doesn't currently make native iOS or Android apps. It can't produce an APK or AAB file, and it can't publish your app to the Google Play Store or the Apple App Store.
+
+This applies whenever you want an app people download from an app store, an icon that installs like a native app, or features that need a native app: push notifications to the phone's lock screen, background location, Bluetooth, NFC, or deep access to the phone's hardware.
+
+Two routes might work, but neither gives you a native app and we don't support them yet:
+
+- **Install as a web app (PWA).** Some phones let people add a website to their home screen so it opens like an app. Scram doesn't currently add the web app manifest or service worker that browsers look for, so whether this works, and how app-like it feels, depends on the phone and browser.
+- **Wrap your published app for an app store.** Third-party tools can put a website inside a thin app shell and submit it to Google Play or the App Store. It's still your web app running inside the shell, so it needs an internet connection and behaves like a web page. App stores may also reject apps that are only a wrapper around a website, and some wrapping tools (such as Google's Trusted Web Activity) need the web app manifest that Scram doesn't add yet.
+
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
+
+## Offline use
+
+Scram apps need an internet connection. Pages, data and workflows load from Scram's servers, so there's no offline mode: the app can't open, show saved data, or record changes to sync later while the device is offline.
+
+This applies whenever your users work somewhere with poor or no signal — field visits, farms, warehouses, events, travel — or you need people to keep entering data and have it upload when they're back online.
+
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
+
+## Building on a phone
+
+The apps you build work on phones, but the Scram editor is designed for a desktop or laptop screen. On a phone, the AI chat and the app preview compete for space, and parts of the editor are hard to reach.
+
+This applies whenever you want to build or make changes from a phone or a small tablet. For now, use a computer to build, and open your app on your phone to test it.
+
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Background processing over many records
 
@@ -13,7 +42,7 @@ Scram doesn't currently support iterating over a set of records and performing w
 
 This applies whenever you need bulk processing, batch operations, data syncs that iterate over collections, queued work spread over time, or any "do X for every Y" pattern that exceeds a single synchronous request.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Scheduled background work (CRON)
 
@@ -21,7 +50,7 @@ Scram doesn't currently support running scheduled jobs on a recurring basis — 
 
 This applies whenever you need recurring tasks that run independently of user activity: nightly data syncs, daily digest emails, hourly metric rollups, weekly cleanup of expired records, scheduled report generation, and similar.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Real-time push updates (SSE / WebSocket)
 
@@ -29,7 +58,7 @@ Scram doesn't currently support server-sent events or WebSocket connections for 
 
 This applies whenever you're building chat-style apps, live collaborative editing, presence indicators, in-app notifications, live dashboards, or anything else where the server needs to push updates to the browser as they happen.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Database triggers
 
@@ -37,7 +66,7 @@ Scram doesn't currently support running a workflow automatically when a row in a
 
 This applies whenever you want side effects to fire off changes to your data — sending a notification when a new order is created, generating a derived record when something is updated, cascading clean-up when something is deleted, or maintaining audit logs and computed fields without relying on every write path remembering to do it.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## External database access
 
@@ -45,7 +74,7 @@ Scram doesn't currently support accessing the underlying database from outside t
 
 This applies whenever you need to read or write Scram's data from an external tool (analytics, BI, reverse ETL, backup), sync data with another system, or integrate with services that expect direct database access.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Fuzzy, full-text, and semantic search
 
@@ -53,7 +82,7 @@ Scram doesn't currently support search that goes beyond what plain SQL `LIKE` an
 
 This applies whenever you're building anything you'd reach for Algolia, Elasticsearch, Meilisearch, Typesense, or a vector store for site-wide search across documents, product catalogues, knowledge bases, support tickets, or anywhere search results need to be smarter than exact substring matching.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Private file storage with secure URLs
 
@@ -61,7 +90,7 @@ Scram doesn't currently support storing files privately with signed or time-limi
 
 This applies whenever you're handling user-uploaded documents that should be private (medical records, financial documents, contracts), paid content that should be accessible only to authorised users, or anything else where unauthenticated URL access is unacceptable.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## JWT signing (server-side)
 
@@ -69,7 +98,7 @@ Scram doesn't currently support minting or signing JWTs in server-side functions
 
 This applies whenever you're integrating with a service that requires a signed JWT for authentication or session handoff — LiveKit (video/audio), Mux (video), Stream (chat), Algolia (search), GitHub Apps, and many enterprise APIs.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Verifying incoming webhook signatures
 
@@ -77,7 +106,7 @@ Scram doesn't currently expose the raw request body in webhook handlers, which i
 
 This applies whenever you're accepting webhooks from a third party that requires signature verification — typically payment confirmations, repository events, message events, or any time you need to confirm the request genuinely came from the claimed sender.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Limit logged-in time
 
@@ -85,7 +114,7 @@ Scram currently keeps users logged in as long as they log in every 30 days.
 
 We can't reduce this right now; for example, we can't automatically log users out after 15 minutes. 
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Cookie consent
 
@@ -93,7 +122,7 @@ Scram-built apps set cookies (including for authentication) without a built-in c
 
 This applies whenever you're building a public-facing app that needs to comply with GDPR, ePrivacy, CCPA, or similar regulations — particularly anything serving EU or UK users.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## IP allowlist / denylist
 
@@ -101,7 +130,7 @@ Scram doesn't currently support restricting access to your app by IP address —
 
 This applies whenever you're building an internal tool that should only be reachable from a corporate network, an admin area limited to known office IPs or a VPN, or anywhere you need to block known-bad addresses.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## SEO (meta tags, social cards, sitemap)
 
@@ -109,7 +138,7 @@ Scram doesn't currently support per-page SEO controls — there's no way to set 
 
 This applies whenever you're building anything public-facing that needs to rank in search engines or render attractive link previews when shared — marketing sites, content sites, public-facing product pages, landing pages, and blogs.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Custom scripts and tags in page head
 
@@ -117,7 +146,7 @@ Scram doesn't currently support adding arbitrary scripts, tags, or libraries to 
 
 This applies whenever you need to integrate a third-party service that's installed via a snippet of HTML or JavaScript in the page head — which covers most analytics, marketing, support, and observability tools.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Charts and data visualisation
 
@@ -125,7 +154,7 @@ Scram doesn't currently have first-class chart components for producing polished
 
 This applies whenever you're building dashboards, reports, analytics views, or any feature where a chart is the primary way users will understand the data.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 ## Interactive maps and geo queries
 
@@ -133,7 +162,7 @@ Scram doesn't currently support interactive map components or dynamic geo querie
 
 This applies whenever you're building location-aware features — store locators, delivery apps, ride-hailing, real estate listings, or anywhere the user expects to see and interact with a map.
 
-If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com), and we'll see what we can do — we'll also invite you to the Builders group on Slack.
+If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
 <Warning>
   **Keep workflows that write to the database short.**
