@@ -1,6 +1,6 @@
 ---
 title: "Frontend Configuration"
-description: "Frontend-level settings in Scram — favicon, fallback pages, the static frontend URL, and deletion."
+description: "Frontend-level settings in Scram — favicon, search engines, fallback pages, the static frontend URL, and deletion."
 ---
 
 Frontend Configuration contains settings that apply across an entire frontend. Each frontend in your project has its own configuration.
@@ -41,6 +41,29 @@ The icon shown in browser tabs for this frontend.
 You can upload a new image or choose an existing file from [Project Files](/resources/project-files), the same asset picker used elsewhere in the editor. You can also enter a URL directly.
 
 {/* VERIFY: any format or size constraints on favicon upload? Does the favicon apply to both dev and published builds? */}
+
+---
+
+## Search engines
+
+Controls how search engines and link previews see your published frontend.
+
+**Title – for browser tab and search results** — the frontend's title. Browser tabs show the page name followed by this title. If it's empty, the frontend's name is used.
+
+**Allow search engines to index this app when published** — off by default. While it's off, every page is served with a `noindex` tag, so Google won't add your pages to search results. The change takes effect the next time you publish. Preview links are never indexed.
+
+Once indexing is allowed, these settings appear:
+
+- **Description** — the text search engines show under your title.
+- **Social title** and **Social description** — used for the link preview when someone shares your URL (Open Graph tags).
+- **iOS Smart App Banner app ID** — shows a banner on iPhone that links to your iOS app.
+- **Generate a sitemap for search engines** — on by default. Your live frontend serves a sitemap at `/sitemap.xml` (for example, `https://yourdomain.com/sitemap.xml` on a custom domain). It lists the pages anyone can open at a fixed address. Pages behind login and pages with URL parameters, such as `/courses/:id`, aren't listed.
+
+<Tip>
+  To get a published site into Google: turn on indexing, publish, then submit your sitemap in Google Search Console and use URL Inspection to request indexing for your home page.
+</Tip>
+
+For what isn't supported yet, see [Current limitations](/current-limitations#seo-per-page-tags-robots-txt-structured-data).
 
 ---
 
