@@ -28,6 +28,8 @@ async function stepName() {
 
 Whatever you `return` from the body becomes the step's output value.
 
+TypeScript syntax is accepted, so you can use type aliases and `as` casts.
+
 ---
 
 ## What is Available Inside Run Code
@@ -45,6 +47,8 @@ The following context objects are accessible within the function body:
 | `current` | The current repeater item (if triggered from inside a Repeater) |
 | `config` | App configuration values |
 
+You can also call expression functions such as `UpperCase(...)` and `ParseDateTime(...)` inside Run Code. Dates are Temporal objects, not JavaScript `Date`s, and the result of `ParseDate` has no `epochMilliseconds`.
+
 ---
 
 ## Browser Access and Limits
@@ -53,7 +57,7 @@ Run Code runs in your app's own browser window, not a sandbox, so standard brows
 
 Use them sparingly. For API calls, prefer a data source action, which handles authentication and secrets. Let components handle rendering rather than changing the DOM.
 
-Not available: `import` and `globalThis`, which the type checker rejects.
+Not available: Scram's code checker rejects `import` (including dynamic `import()` and `import.meta`), `globalThis`, `global`, `eval`, `Function`, `require`, `process`, `module` and `exports`.
 
 APIs that need a permission, such as geolocation, are blocked in the editor's Run view. Test them on your app's dev URL in a normal browser tab.
 
@@ -155,10 +159,12 @@ return steps.fetchResults.output.value.filter(item => {
 
 Because Run Code can fail (a thrown error, a timeout, an operation on undefined data), treat it like any other fallible step. Follow it with an **If/Else** checking `steps.stepId.output.success` before using the result in subsequent steps:
 
-```
+```text
 true:   SetVariable vars.processedData = steps.runCode.output.value
 false:  SetVariable vars.errorMessage = "Failed to process data."
 ```
+
+When the step fails, its error code is `UncategorisedError`. The error message is the message your code threw, or `Code execution timed out after 5000ms` if it hit the time limit.
 
 ---
 
