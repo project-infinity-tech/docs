@@ -132,11 +132,16 @@ This applies whenever you're building an internal tool that should only be reach
 
 If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
-## SEO (meta tags, social cards, sitemap)
+## SEO (per-page tags, robots.txt, structured data)
 
-Scram doesn't currently support per-page SEO controls — there's no way to set custom `<title>` and `<meta description>` per page, no Open Graph or Twitter Card metadata for link previews, no sitemap.xml generation, no robots.txt control, and no structured data (JSON-LD).
+Each frontend has search settings in App settings: a title, description, social title and description, and a sitemap. See [Search engines](/understanding/subpages/frontend-configuration#search-engines). Search engines can only index a frontend once you turn on **Allow search engines to index this app when published** and publish. Until then, every page is served with a `noindex` tag, so Google won't index it.
 
-This applies whenever you're building anything public-facing that needs to rank in search engines or render attractive link previews when shared — marketing sites, content sites, public-facing product pages, landing pages, and blogs.
+What isn't supported yet:
+
+- Per-page descriptions and social (Open Graph) tags. Every page shares the frontend's description and social tags. The browser tab shows the page name followed by the frontend's title.
+- Sitemap entries for pages whose address depends on data, such as `/courses/:id`. Search engines can still find these pages by following links, so link to them from your public pages.
+- Control over robots.txt.
+- Structured data (JSON-LD).
 
 If this is a blocker for what you're building, email us at [hello@scram.com](mailto:hello@scram.com) and we'll see what we can do. You can also join other builders at [community.scram.com](https://community.scram.com/).
 
